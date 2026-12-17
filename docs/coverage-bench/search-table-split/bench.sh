@@ -3,14 +3,14 @@
 #
 # 前提: Docker container (既定 bap-pg-bench) が稼働中で、setup.sql を実行済み。
 #   docker exec -i bap-pg-bench psql -v ON_ERROR_STOP=1 -v rows=1000000 -U postgres < setup.sql
-# 実行: CONTAINER=bap-pg-bench bash bench.sh   (RUNS=反復回数、既定 5。初回を捨てた中央値)
+# 実行: CONTAINER=bap-pg-bench bash bench.sh   (RUNS=反復回数、既定 7。初回を捨てた中央値)
 #
 # 計測は EXPLAIN (ANALYZE, BUFFERS) の Execution Time (サーバー内実行時間)。
 set -euo pipefail
 
 CONTAINER="${CONTAINER:-bap-pg-bench}"
 DB="bench_searchsplit"
-RUNS="${RUNS:-5}"
+RUNS="${RUNS:-7}"
 if [[ ! "${RUNS}" =~ ^[1-9][0-9]*$ ]] || (( RUNS < 2 )); then
   echo "ERROR: RUNS must be an integer >= 2." >&2; exit 1
 fi

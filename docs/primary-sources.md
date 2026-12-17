@@ -108,13 +108,22 @@ V8 team の現職・元職メンバーが個人 blog で発表した記事。Tie
 | [romgrk.com — optimizing-javascript](https://romgrk.com/posts/optimizing-javascript) | V8 内部最適化の俯瞰（補助参照。一次断定には使わない） |
 | [github.com/davidmarkclements/v8-perf](https://github.com/davidmarkclements/v8-perf) | V8 6.0 / 6.1 fast path、Node コミュニティ参照（旧バージョン情報。current V8 と差異あり） |
 | [use-the-index-luke.com](https://use-the-index-luke.com/) | SQL indexing と performance の体系的解説（DB 横断: PostgreSQL / MySQL / Oracle / SQL Server。著者 Markus Winand。引用時は対象 DB を併記） |
-| [zenn.dev — 検索が爆速になるデータベース設計を公開します](https://zenn.dev/forcia_tech/articles/202304_db_rapid_search_strategy) | 検索 DB の設計経験談（2023-04-28 公開、2023/5/9 追記。本文確認済み）。検索テーブルと表示テーブルの分離、部分索引、列の宣言順（カラムテトリス）、パーティション・マテリアライズドビューを採用しない条件。**記事の自己申告で、数値の根拠は示されていない**。本 repo の実測は [掲載候補の調査表](coverage.md#検索-db-設計の記事から出た候補の実測) |
-| [zenn.dev — サマーインターンで検索DBを高速化してきた in 2024](https://zenn.dev/menachav/articles/d0229e4d6d5b68) | Citus による分散構成の比較（2025-01-15 公開。本文確認済み）。ケースにより分散環境の方が遅い結果を含む。k6 での負荷テスト結果で、本 repo のパターンの根拠には使わない |
 | [tkdodo.eu — Effective React Query Keys](https://tkdodo.eu/blog/effective-react-query-keys) | TanStack Query maintainer (tkdodo) の Query Key Factory パターン解説 |
 | [swr.vercel.app — Arguments](https://swr.vercel.app/docs/arguments) | SWR 1.1.0 以降の object key auto-serialize 仕様 |
 | [redux-toolkit.js.org — createApi (serializeQueryArgs)](https://redux.js.org/toolkit/rtk-query/api/createApi) | RTK Query の serializeQueryArgs 仕様（sort + stringify + endpoint 名連結） |
 | [apollographql.com — Cache Configuration](https://www.apollographql.com/docs/react/caching/cache-configuration) | Apollo Client の cache normalization (`__typename:id`) と operation variables serialization の分離 |
 | [nearform.com — urql Document Caching](https://urql.dev/docs/basics/document-caching/) | urql の document AST + variables hash 仕様 |
+
+---
+
+## 実務者の自己申告（数値の根拠は未検証）
+
+計測条件や数値の根拠が記事内に示されていない、または本 repo で再現していない実務者の経験談。パターンの根拠には使わず、候補の発見元・適用条件の参照として扱う。本文を確認した記事のみ登録する。
+
+| URL | 主題 |
+|---|---|
+| [zenn.dev — 検索が爆速になるデータベース設計を公開します](https://zenn.dev/forcia_tech/articles/202304_db_rapid_search_strategy) | 検索 DB の設計経験談（2023-04-28 公開、2023/5/9 追記。本文確認済み）。検索テーブルと表示テーブルの分離、部分索引、列の宣言順（カラムテトリス）、パーティション・マテリアライズドビューを採用しない条件。**記事の自己申告で、数値の根拠は示されていない**。本 repo の実測は [掲載候補の調査表](coverage.md#検索-db-設計の候補の実測) |
+| [zenn.dev — サマーインターンで検索DBを高速化してきた in 2024](https://zenn.dev/menachav/articles/d0229e4d6d5b68) | Citus による分散構成の比較（2025-01-15 公開。本文確認済み）。ケースにより分散環境の方が遅い結果を含む。k6 での負荷テスト結果で、本 repo のパターンの根拠には使わない |
 
 ---
 
