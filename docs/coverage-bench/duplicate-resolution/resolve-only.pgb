@@ -1,0 +1,1 @@
+SELECT quote_literal(array_agg(id)::text) AS ids FROM hotel_search WHERE area_id BETWEEN 100 AND 199 AND has_breakfast \gset

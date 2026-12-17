@@ -35,6 +35,7 @@
 | PostgreSQL のアクセスパス | [PG16 Using EXPLAIN](https://www.postgresql.org/docs/16/using-explain.html) の実測行数・ループ・バッファ、[プランナの統計](https://www.postgresql.org/docs/16/planner-stats.html) の推定根拠 |
 | 索引の適用条件 | PostgreSQL 16 の[複合インデックス](https://www.postgresql.org/docs/16/indexes-multicolumn.html)、[式インデックス](https://www.postgresql.org/docs/16/indexes-expressional.html)、[インデックスのみの走査](https://www.postgresql.org/docs/16/indexes-index-only-scans.html) |
 | ページング | PostgreSQL 16 の [LIMIT / OFFSET](https://www.postgresql.org/docs/16/queries-limit.html) と [行コンストラクタ比較](https://www.postgresql.org/docs/16/functions-comparisons.html#ROW-WISE-COMPARISON) |
+| 部分索引と列の配置 | PostgreSQL 16 の[部分インデックス](https://www.postgresql.org/docs/16/indexes-partial.html)と、型ごとの整列境界を示す [pg_type の `typalign`](https://www.postgresql.org/docs/16/catalog-pg-type.html) |
 | DB が異なる場合 | [SQLite Query Planning](https://sqlite.org/queryplanner.html) の複合索引、走査とソート |
 | ORM の関連読み込み | [Prisma の relation queries](https://www.prisma.io/docs/orm/prisma-client/queries/relation-queries) と [JOIN 戦略の実装説明](https://www.prisma.io/blog/prisma-orm-now-lets-you-choose-the-best-join-strategy-preview)、[SQLAlchemy の関連読み込み](https://docs.sqlalchemy.org/en/20/orm/queryguide/relationships.html) |
 | キャッシュの同一性 | [TanStack Query Keys](https://tanstack.com/query/latest/docs/framework/react/guides/query-keys) の配列順序・オブジェクトキー順序と [hashKey の実装](https://github.com/TanStack/query/blob/main/packages/query-core/src/utils.ts) |
@@ -107,6 +108,8 @@ V8 team の現職・元職メンバーが個人 blog で発表した記事。Tie
 | [romgrk.com — optimizing-javascript](https://romgrk.com/posts/optimizing-javascript) | V8 内部最適化の俯瞰（補助参照。一次断定には使わない） |
 | [github.com/davidmarkclements/v8-perf](https://github.com/davidmarkclements/v8-perf) | V8 6.0 / 6.1 fast path、Node コミュニティ参照（旧バージョン情報。current V8 と差異あり） |
 | [use-the-index-luke.com](https://use-the-index-luke.com/) | SQL indexing と performance の体系的解説（DB 横断: PostgreSQL / MySQL / Oracle / SQL Server。著者 Markus Winand。引用時は対象 DB を併記） |
+| [zenn.dev — 検索が爆速になるデータベース設計を公開します](https://zenn.dev/forcia_tech/articles/202304_db_rapid_search_strategy) | 検索 DB の設計経験談（2023-04-28 公開、2023/5/9 追記。本文確認済み）。検索テーブルと表示テーブルの分離、部分索引、列の宣言順（カラムテトリス）、パーティション・マテリアライズドビューを採用しない条件。**記事の自己申告で、数値の根拠は示されていない**。本 repo の実測は [掲載候補の調査表](coverage.md#検索-db-設計の記事から出た候補の実測) |
+| [zenn.dev — サマーインターンで検索DBを高速化してきた in 2024](https://zenn.dev/menachav/articles/d0229e4d6d5b68) | Citus による分散構成の比較（2025-01-15 公開。本文確認済み）。ケースにより分散環境の方が遅い結果を含む。k6 での負荷テスト結果で、本 repo のパターンの根拠には使わない |
 | [tkdodo.eu — Effective React Query Keys](https://tkdodo.eu/blog/effective-react-query-keys) | TanStack Query maintainer (tkdodo) の Query Key Factory パターン解説 |
 | [swr.vercel.app — Arguments](https://swr.vercel.app/docs/arguments) | SWR 1.1.0 以降の object key auto-serialize 仕様 |
 | [redux-toolkit.js.org — createApi (serializeQueryArgs)](https://redux.js.org/toolkit/rtk-query/api/createApi) | RTK Query の serializeQueryArgs 仕様（sort + stringify + endpoint 名連結） |

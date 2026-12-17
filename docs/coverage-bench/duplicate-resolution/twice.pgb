@@ -1,0 +1,4 @@
+SELECT quote_literal(array_agg(id)::text) AS ids FROM hotel_search WHERE area_id BETWEEN 100 AND 199 AND has_breakfast \gset
+SELECT count(*) FROM hotel_master WHERE id = ANY(:ids::int[]) AND has_onsen;
+SELECT quote_literal(array_agg(id)::text) AS ids FROM hotel_search WHERE area_id BETWEEN 100 AND 199 AND has_breakfast \gset
+SELECT id, name FROM hotel_master WHERE id = ANY(:ids::int[]) AND has_onsen ORDER BY sort_key, id LIMIT 20;
