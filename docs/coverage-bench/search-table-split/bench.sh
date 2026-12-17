@@ -15,8 +15,10 @@ if [[ ! "${RUNS}" =~ ^[1-9][0-9]*$ ]] || (( RUNS < 2 )); then
   echo "ERROR: RUNS must be an integer >= 2." >&2; exit 1
 fi
 
-psql_db() { docker exec -i "${CONTAINER}" psql -v ON_ERROR_STOP=1 -U postgres -d "${DB}" "$@"; }
+psql_db() { docker exec -i -e PGOPTIONS="-c jit=off" "${CONTAINER}" psql -v ON_ERROR_STOP=1 -U postgres -d "${DB}" "$@"; }
 
+# 前回の中断で残った参考用索引を先に消す (基準側の計測を汚染させない)
+psql_db -qc "DROP INDEX IF EXISTS hotel_wide_cmp_idx;" 2>/dev/null
 WHERE="area_id BETWEEN 100 AND 199 AND has_breakfast AND has_onsen"
 
 # 結果の同等性: 1 テーブル版と分離版が同じ 20 行 (全列) を同じ順序で返し、件数も一致すること

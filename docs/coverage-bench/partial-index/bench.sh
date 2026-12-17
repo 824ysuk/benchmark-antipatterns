@@ -7,7 +7,10 @@ set -euo pipefail
 
 CONTAINER="${CONTAINER:-bap-pg-bench}"
 RUNS="${RUNS:-7}"
-p() { docker exec -i "${CONTAINER}" psql -v ON_ERROR_STOP=1 -U postgres -d bench_partial "$@"; }
+if [[ ! "${RUNS}" =~ ^[1-9][0-9]*$ ]] || (( RUNS < 2 )); then
+  echo "ERROR: RUNS must be an integer >= 2." >&2; exit 1
+fi
+p() { docker exec -i -e PGOPTIONS="-c jit=off" "${CONTAINER}" psql -v ON_ERROR_STOP=1 -U postgres -d bench_partial "$@"; }
 
 measure() {
   local label="$1" sql="$2" i out t
