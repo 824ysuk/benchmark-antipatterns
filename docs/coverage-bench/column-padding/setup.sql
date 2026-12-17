@@ -1,3 +1,6 @@
+-- 列の宣言順だけが異なる 2 テーブルのサイズを比べる。
+-- 実行: docker exec -i bap-pg-bench psql -q -v ON_ERROR_STOP=1 -v rows=10000000 -U postgres < setup.sql
+-- 末尾の SELECT が pg_table_size と 1 行あたりのバイト数を出す (1,000 万行で約 730 MB と 575 MB)。
 DROP DATABASE IF EXISTS bench_tetris;
 CREATE DATABASE bench_tetris;
 \connect bench_tetris
